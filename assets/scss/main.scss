@@ -40,6 +40,10 @@ $enable-rfs: false;             //turn off responsive font scaling
 
 $accordion-border-radius: 0;
 
+
+$modal-lg: 800px;
+$zindex-modal: 2000;
+
 @import "bootstrap/bootstrap";
 
 
@@ -81,42 +85,13 @@ $accordion-border-radius: 0;
 
 
 
-// 4. Styles specific to documentation go here (might be worth having a completely seperate stylesheet)
+// 
 
 @import "app-specific/base";
 
 //minor adjustments to top bar (add cog icon) and theme-switcher (new drop down syle)
 @import "app-specific/top-nav";
 @import "app-specific/theme-switcher";
-
-//progress bar styles
-@import "app-specific/progress";
-
-//styles for reusable nd-two-col classes and variants (safe space, dig deeper)
-@import "app-specific/two-column";
-
-//styles for section landing pages
-@import "app-specific/landing";
-
-//styles for home page
-@import "app-specific/home";
-
-//styles for quiz
-@import "app-specific/quiz-likert";
-
-//styles for quiz
-@import "app-specific/build-your-system";
-
-
-@import "app-specific/slideshow";
-
-
-@import "app-specific/feature-grid";
-
-@import "app-specific/key-takeaway";
-
-@import "app-specific/timer";
-@import "app-specific/fidget";
 
     
 

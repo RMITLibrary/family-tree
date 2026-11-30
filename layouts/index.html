@@ -7,9 +7,38 @@
 	<div class="blergh">
 		<h1>RMIT family tree</h1>
 		<p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed enim odio, lacinia quis nibh at, cursus placerat massa. Ut viverra congue nunc, lacinia lobortis tellus molestie in. </p>
-		<p>Testing workflow deployment v3</p>
+		
+		<button class="btn-embed" type="button" data-bs-toggle="modal" data-bs-target="#embedModal">Embed this page</button>
 	</div>
 </section>
+
+<!-- START embed modal -->
+<div class="modal fade" id="embedModal" tabindex="-1" aria-labelledby="embedModalLabel" aria-hidden="true">
+	<!-- START modal-dialog -->
+	<div class="modal-dialog modal-lg">
+		<!-- START modal-content -->
+		<div class="modal-content">
+			<div class="modal-header">
+				<img src="/family-tree/images/icon.png" alt="" width="72" height="72">
+				<h2 class="h3 margin-top-zero margin-bot-zero" id="embedModalLabel">Embed this page</h2>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<!-- START modal-body -->
+			<div class="modal-body">
+				<figure class=" " aria-labelledby="my-attribution">
+					<img src="https://rmitlibrary.github.io/cdn/learninglab/illustration/university-essentials/online-learning-skills-2@2x.png" alt="" loading="lazy" decoding="async">
+					<figcaption>Thisi s a caption!</figcaption>
+				</figure>
+				<p>Founded in 1982, the Phillip Institute of Technology lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur eu nisl vel erat scelerisque suscipit. Etiam maximus, nibh eget pellentesque viverra, massa orci volutpat purus, vel fringilla lectus ipsum feugiat eros. Duis nec malesuada turpis. Vivamus sed urna leo. Nullam felis ante, imperdiet ac posuere non, gravida id orci.</p>
+				<p>In 1992, the Phillip Institute of Technology merged with the <a href="">Royal Melbourne Institute of Technology</a> to become <a href=""></a>RMIT University</a>.</p>
+			</div>
+			<!-- END modal-body -->
+		</div>
+		<!-- END modal-content -->
+	</div>
+	<!-- END modal-dialog -->
+</div>
+<!-- END embed modal -->
 {{ end }}
 
 {{ define "title" }}{{ .Site.Title }}{{ end }}
