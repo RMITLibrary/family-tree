@@ -132,7 +132,77 @@
 
 /* START Modal script */
 
+document.addEventListener("DOMContentLoaded", () => {
+  const modalElement = document.getElementById("institutionModal");
+  if (!modalElement) return;
 
+  const titleElement = document.getElementById("institutionModalTitle");
+  const iconElement = document.getElementById("institutionModalIcon");
+  const bodyElement = document.getElementById("institutionModalBody");
+
+  let previousUrl = window.location.pathname + window.location.search;
+
+  modalElement.addEventListener("show.bs.modal", async (event) => {
+    const button = event.relatedTarget;
+    if (!button?.dataset.entryUrl) return;
+
+    const entryUrl = button.dataset.entryUrl;
+    const entryHash = button.dataset.entryHash;
+
+    titleElement.textContent = "Loading…";
+    bodyElement.textContent = "";
+    iconElement.hidden = true;
+    iconElement.removeAttribute("src");
+
+    try {
+      const response = await fetch(entryUrl);
+      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+
+      const page = new DOMParser().parseFromString(
+        await response.text(),
+        "text/html"
+      );
+
+      const sourceTitle = page.querySelector("[data-entry-title]");
+      const sourceContent = page.querySelector("[data-entry-content]");
+      const sourceIcon = page.querySelector("[data-entry-icon]");
+
+      if (!sourceTitle || !sourceContent) {
+        throw new Error("Entry title or content markers not found in fetched page");
+      }
+
+      titleElement.textContent = sourceTitle.textContent.trim();
+      bodyElement.innerHTML = sourceContent.innerHTML;
+
+      if (sourceIcon?.getAttribute("src")) {
+        iconElement.src = sourceIcon.getAttribute("src");
+        iconElement.hidden = false;
+      }
+
+      previousUrl = window.location.pathname + window.location.search;
+      if (entryHash) {
+        window.history.pushState({ institutionModal: true }, "", entryHash);
+      }
+    } catch (error) {
+      console.error("Could not load institution entry:", error);
+      titleElement.textContent = "Unable to load entry";
+      bodyElement.textContent =
+        "The entry content could not be loaded. Please try again.";
+    }
+  });
+
+  modalElement.addEventListener("hidden.bs.modal", () => {
+    if (window.location.hash) {
+      window.history.pushState({}, "", previousUrl);
+    }
+  });
+
+  window.addEventListener("popstate", () => {
+	if (!window.location.hash && modalElement.classList.contains("show")) {
+      bootstrap.Modal.getOrCreateInstance(modalElement).hide();
+    }
+  });
+});
 /* END Modal script */
 
 </script>

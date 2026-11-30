@@ -8,11 +8,45 @@
 		<h1>RMIT family tree</h1>
 		<p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed enim odio, lacinia quis nibh at, cursus placerat massa. Ut viverra congue nunc, lacinia lobortis tellus molestie in. </p>
 		
+		<!-- START buttons -->
+
+		{{ $entries := where site.RegularPages "Section" "institutions" }}
+		{{ range $entries }}
+			<button
+			type="button"
+			class="tree-entry"
+			data-entry-url="{{ .RelPermalink }}"
+			data-entry-hash="#{{ .File.ContentBaseName }}"
+			data-bs-toggle="modal" data-bs-target="#institutionModal" aria-haspopup="dialog">
+			<img src="{{ .Params.icon }}" alt="" width="48" height="48">
+			<span>{{ .Title }}</span>
+			<span>{{ .Params.year }}</span>
+			</button>
+		{{ end }}
+
+		<!-- END buttons -->
+		
 		<button class="btn-embed" type="button" data-bs-toggle="modal" data-bs-target="#embedModal">Embed this page</button>
 	</div>
 </section>
 
-<!-- START embed modal -->
+<!-- START dynamic modal -->
+<div class="modal fade" id="institutionModal" tabindex="-1" aria-labelledby="institutionModalTitle" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+			<img id="institutionModalIcon" src="" alt="" width="48" height="48">
+			<h2 class="h3" id="institutionModalTitle"></h2>
+			<button type="button" class="btn-close"
+				data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body" id="institutionModalBody"></div>
+		</div>
+	</div>
+</div>
+<!-- END dynamic modal -->
+
+<!-- START test modal -->
 <div class="modal fade" id="embedModal" tabindex="-1" aria-labelledby="embedModalLabel" aria-hidden="true">
 	<!-- START modal-dialog -->
 	<div class="modal-dialog modal-lg">
@@ -38,7 +72,7 @@
 	</div>
 	<!-- END modal-dialog -->
 </div>
-<!-- END embed modal -->
+<!-- END test modal -->
 {{ end }}
 
 {{ define "title" }}{{ .Site.Title }}{{ end }}
