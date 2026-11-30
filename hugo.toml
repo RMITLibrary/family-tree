@@ -1,0 +1,14 @@
+baseURL = "https://rmitlibrary.github.io/family-tree/"
+locale = "en-AU"
+title = "RMIT Family Tree"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[taxonomies]
+# Disable default taxonomies
+
+[outputs]
+home = ["HTML", "RSS", "Robots"]

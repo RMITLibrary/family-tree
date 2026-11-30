@@ -1,0 +1,92 @@
+/* Container (wraps the segmented bar) */
+.my-progress {
+  width: 100%;
+  background-color: transparent; // no background; segments handle this
+  height: auto;
+  margin-bottom: 2rem;
+  //position: relative;
+  overflow: visible;
+
+  .progress-label {
+    display: none; // if you want to hide by default
+  }
+}
+
+/* Sticky progress */
+/* .my-progress {
+    @include media-breakpoint-up(md) { 
+        position: sticky;
+        top: 1.5rem;  
+    }
+} */
+
+
+/* Segmented bar */
+.my-progress-bar {
+  width: 100%;
+  display: flex;
+  gap: 4px; // spacing between segments; adjust as needed
+  height: 6px;
+  background-color: transparent; // optional; segments are the visual
+}
+
+/* Each segment */
+.my-progress-bar__segment {
+  flex: 1 1 0;
+  height: 100%;
+  background-color: $underlay-selected; // "empty" segment colour
+  border-radius: 0; // or 9999px if you want pill-style segments
+}
+
+/* Filled / completed segments */
+.my-progress-bar__segment--active {
+  background-color: $headings-color;
+}
+
+.my-progress-bar__segment:first-child {
+  border-top-left-radius: 3px;
+  border-bottom-left-radius: 3px;
+}
+
+.my-progress-bar__segment:last-child {
+  border-top-right-radius: 3px;
+  border-bottom-right-radius: 3px;
+}
+
+/* Filled / completed segments */
+.my-progress-bar__segment--active {
+  background-color: $headings-color;
+}
+
+/* Dark mode */
+@include color-mode(dark) {
+  .my-progress-bar__segment {
+    background-color: $underlay-selected-dark;
+  }
+
+  .my-progress-bar__segment--active {
+    background-color: $link-color-dark;
+  }
+}
+
+
+
+// Progress bar just under the header 
+/* .my-progress {
+  width: 100%;
+  background-color: transparent;
+
+  position: fixed;
+  left: 0;
+  top: 128px;         // sits directly under the header
+  z-index: 1050;
+
+  .progress-label {
+    display: none;
+  }
+} */
+
+// Push the page content down so it doesn’t sit behind header + bar 
+/* #page-content {
+  padding-top: 56px // header  + 40px  progress bar height (example);
+} */
