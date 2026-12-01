@@ -1,4 +1,8 @@
-//Image stuff - sort it out
+
+article h1, .intro h1 {
+	margin-top: 0;
+}
+
 // Dark mode
 @include color-mode(dark) {
 

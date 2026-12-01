@@ -44,6 +44,10 @@ $accordion-border-radius: 0;
 $modal-lg: 800px;
 $zindex-modal: 2000;
 
+$modal-header-padding-x: 1.5rem;
+$modal-header-padding-y: 1rem;
+$modal-inner-padding: 1.5rem;
+
 @import "bootstrap/bootstrap";
 
 
@@ -81,17 +85,15 @@ $zindex-modal: 2000;
 @import 'design-system/title-icon';
 
 
-// @import 'design-system/theme-switcher';
-
-
-
-// 
 
 @import "app-specific/base";
 
 //minor adjustments to top bar (add cog icon) and theme-switcher (new drop down syle)
 @import "app-specific/top-nav";
 @import "app-specific/theme-switcher";
+
+@import "app-specific/institution-page";
+@import "app-specific/institution-modal";
 
     
 

@@ -40,6 +40,7 @@
 		<button
 			type="button"
 			class="tree-entry"
+			data-entry-id="{{ $page.Params.entryId }}"
 			data-entry-url="{{ .RelPermalink }}"
 			data-entry-hash="#{{ .File.ContentBaseName }}"
 			data-bs-toggle="modal"
@@ -64,7 +65,7 @@
 		{{ $entries := where site.RegularPages "Section" "institutions" }}
 		{{ range $page := $entries }}
 		{{ with $page.Params.iconAttribution }}
-			<li id="{{ $page.Params.iconAttributionId }}">{{ . }}</li>
+			<li>{{ . }}</li>
 		{{ end }}
 		{{ end }}
 		<!-- END icon/logo credits -->
@@ -79,11 +80,13 @@
 	<div class="modal-dialog modal-lg">
 		<div class="modal-content">
 			<div class="modal-header">
+				<div class="modal-title-icon">
 				<!-- The JS hides this if the selected entry has no icon. -->
-				<img id="institutionModalIcon" src="" alt="" width="48" height="48" hidden>
+				<img id="institutionModalIcon" src="" alt="" hidden>
 
 				<!-- JavaScript copies the selected entry's title here. -->
 				<h2 class="h3" id="institutionModalTitle"></h2>
+				</div>
 
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>

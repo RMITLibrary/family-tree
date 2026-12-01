@@ -1,21 +1,27 @@
 {{ define "main" }}
-<article>
+<article class="institution-page">
 	{{/* The JS finds this marker and copies the heading into the modal title. */}}
-	<h1 data-entry-title>{{ .Title }}</h1>
 
+	<div class="heading">
 	{{ with .Params.icon }}
-		{{/* Optional icon: the JS looks for this marker and copies its src to the modal. */}}
 		{{ with $.Resources.GetMatch . }}
-			<img data-entry-icon src="{{ .RelPermalink }}" alt="" width="48" height="48">
+			<img data-entry-icon src="{{ .RelPermalink }}" alt="">
+		{{ else }}
+			<img data-entry-icon src="{{ "images/placeholder-icon.png" | relURL }}" alt="">
 		{{ end }}
+	{{ else }}
+		<img data-entry-icon src="{{ "images/placeholder-icon.png" | relURL }}" alt="">
 	{{ end }}
+	<h1 data-entry-title>{{ .Title }}</h1>
+	</div>
+	
 
 	{{/* Everything inside here is copied into the modal body. */}}
 	<div data-entry-content>
 		{{ with .Params.image }}
 		{{ $image := $.Resources.GetMatch . }}
 		{{ with $image }}
-			<figure>
+			<figure class="centre">
 				<img src="{{ .RelPermalink }}" alt="">
 				{{ with $.Params.caption }}
 				<figcaption>{{ . }}</figcaption>
@@ -29,13 +35,22 @@
 		{{ end }}
 
 		{{/* Hugo converts the Markdown body of index.md to HTML here. */}}
+		<div class="institution-content">
 		{{ .Content }}
+		</div>
 
 		{{ with .Params.iconAttribution }}
 			<p class="icon-credit"{{ with $.Params.iconAttributionId }} id="{{ . }}"{{ end }}>
 				{{ . }}
 			</p>
 		{{ end }}
+
+		<div class="button-link-group">
+			<a class="btn btn-primary" href="{{ "" | relURL }}" aria-label="Previous page">Back to the family tree</a>
+			{{ with $.Params.ohrmLink }}
+    		<a class="btn btn-default" href="{{ . }}" aria-label="Next page">View full record on RMIT History</a>
+			{{ end }}
+		</div>
 	</div>
 </article>
 {{ end }}

@@ -1,5 +1,6 @@
 ---
 title: "Phillip Institute of Technology"
+entryId: "phillip-institute"
 image: "campus.jpg" # omit this field if there is no image
 caption: "‘Phillip Institute of Technology Bundoora campus c.1984’, S0653"
 dateFounded: 1982
