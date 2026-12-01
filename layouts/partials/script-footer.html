@@ -131,23 +131,26 @@
 /* END theme switcher show and hide */
 
 /* START Modal script */
-
 document.addEventListener("DOMContentLoaded", () => {
   const modalElement = document.getElementById("institutionModal");
-  if (!modalElement) return;
-
   const titleElement = document.getElementById("institutionModalTitle");
   const iconElement = document.getElementById("institutionModalIcon");
   const bodyElement = document.getElementById("institutionModalBody");
 
-  let previousUrl = window.location.pathname + window.location.search;
+  // Stop if this page doesn't contain the institution modal.
+  if (!modalElement || !titleElement || !iconElement || !bodyElement) return;
 
-  modalElement.addEventListener("show.bs.modal", async (event) => {
-    const button = event.relatedTarget;
-    if (!button?.dataset.entryUrl) return;
+  const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
 
-    const entryUrl = button.dataset.entryUrl;
-    const entryHash = button.dataset.entryHash;
+  // Keep track of the page's original URL and the URL of the entry being shown.
+  const originalUrl = window.location.pathname + window.location.search;
+  let currentEntryUrl = null;
+  let requestNumber = 0;
+
+  // Fetch an institution's rendered Hugo page and copy its marked-up content
+  // into the one shared modal.
+  async function loadInstitution(url, { addHistory = true } = {}) {
+    const thisRequest = ++requestNumber;
 
     titleElement.textContent = "Loading…";
     bodyElement.textContent = "";
@@ -155,52 +158,102 @@ document.addEventListener("DOMContentLoaded", () => {
     iconElement.removeAttribute("src");
 
     try {
-      const response = await fetch(entryUrl);
-      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Could not load ${url}: HTTP ${response.status}`);
+      }
 
-      const page = new DOMParser().parseFromString(
+      const pageDocument = new DOMParser().parseFromString(
         await response.text(),
         "text/html"
       );
 
-      const sourceTitle = page.querySelector("[data-entry-title]");
-      const sourceContent = page.querySelector("[data-entry-content]");
-      const sourceIcon = page.querySelector("[data-entry-icon]");
+      const sourceTitle = pageDocument.querySelector("[data-entry-title]");
+      const sourceContent = pageDocument.querySelector("[data-entry-content]");
+      const sourceIcon = pageDocument.querySelector("[data-entry-icon]");
 
       if (!sourceTitle || !sourceContent) {
-        throw new Error("Entry title or content markers not found in fetched page");
+        throw new Error("The fetched page is missing its entry markers.");
       }
+
+      // Ignore an older fetch if the user clicked another entry while it loaded.
+      if (thisRequest !== requestNumber) return;
 
       titleElement.textContent = sourceTitle.textContent.trim();
       bodyElement.innerHTML = sourceContent.innerHTML;
 
       if (sourceIcon?.getAttribute("src")) {
-        iconElement.src = sourceIcon.getAttribute("src");
+        // Use the fetched page URL to turn a relative image URL into an absolute one.
+        iconElement.src = new URL(sourceIcon.getAttribute("src"), response.url).href;
         iconElement.hidden = false;
       }
 
-      previousUrl = window.location.pathname + window.location.search;
-      if (entryHash) {
-        window.history.pushState({ institutionModal: true }, "", entryHash);
+      currentEntryUrl = response.url;
+
+      // Add the entry URL to browser history so Back returns to the prior entry.
+      if (addHistory) {
+        history.pushState(
+          { institutionModal: true, entryUrl: currentEntryUrl },
+          "",
+          currentEntryUrl
+        );
       }
     } catch (error) {
+      if (thisRequest !== requestNumber) return;
+
       console.error("Could not load institution entry:", error);
       titleElement.textContent = "Unable to load entry";
-      bodyElement.textContent =
-        "The entry content could not be loaded. Please try again.";
+      bodyElement.textContent = "This institution’s information could not be loaded.";
+      currentEntryUrl = null;
+    }
+  }
+
+  // Bootstrap fires this when a tree button opens the modal.
+  // The clicked button is available as event.relatedTarget.
+  modalElement.addEventListener("show.bs.modal", (event) => {
+    const trigger = event.relatedTarget;
+
+    // Tree buttons provide the URL in data-entry-url.
+    if (trigger?.dataset.entryUrl) {
+      loadInstitution(trigger.dataset.entryUrl);
     }
   });
 
+  // Catch clicks on institution links inside the loaded modal content.
+  // The link needs the data-modal-link attribute (shown below).
+  bodyElement.addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-modal-link]");
+    if (!link || !bodyElement.contains(link)) return;
+
+    // Only intercept links to this same site; let external links work normally.
+    const destination = new URL(link.href, window.location.href);
+    if (destination.origin !== window.location.origin) return;
+
+    event.preventDefault();
+    loadInstitution(destination.href);
+  });
+
+  // Handle browser Back/Forward while the modal is open.
+  window.addEventListener("popstate", (event) => {
+    if (!modalElement.classList.contains("show")) return;
+
+    if (event.state?.institutionModal && event.state.entryUrl) {
+      // Back/Forward moved to another institution entry.
+      loadInstitution(event.state.entryUrl, { addHistory: false });
+    } else {
+      // Back moved out of the modal entry history; close the modal.
+      modal.hide();
+    }
+  });
+
+  // When the modal is closed with its close button or backdrop, return the
+  // address bar to the original page URL (without adding another history step).
   modalElement.addEventListener("hidden.bs.modal", () => {
-    if (window.location.hash) {
-      window.history.pushState({}, "", previousUrl);
+    if (history.state?.institutionModal) {
+      history.replaceState({}, "", originalUrl);
     }
-  });
 
-  window.addEventListener("popstate", () => {
-	if (!window.location.hash && modalElement.classList.contains("show")) {
-      bootstrap.Modal.getOrCreateInstance(modalElement).hide();
-    }
+    currentEntryUrl = null;
   });
 });
 /* END Modal script */

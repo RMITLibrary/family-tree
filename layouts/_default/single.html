@@ -1,28 +1,41 @@
 {{ define "main" }}
 <article>
-  <h1 data-entry-title>{{ .Title }}</h1>
+	{{/* The JS finds this marker and copies the heading into the modal title. */}}
+	<h1 data-entry-title>{{ .Title }}</h1>
 
-  {{ with .Params.icon }}
-    <img data-entry-icon src="{{ . | safeURL }}" alt="" width="48" height="48">
-  {{ end }}
+	{{ with .Params.icon }}
+		{{/* Optional icon: the JS looks for this marker and copies its src to the modal. */}}
+		{{ with $.Resources.GetMatch . }}
+			<img data-entry-icon src="{{ .RelPermalink }}" alt="" width="48" height="48">
+		{{ end }}
+	{{ end }}
 
-  <div data-entry-content>
-    {{ with .Params.image }}
-      {{ $image := $.Resources.GetMatch . }}
-      {{ with $image }}
-        <figure>
-          <img src="{{ .RelPermalink }}" alt="" loading="lazy">
-          {{ with $.Params.caption }}
-            <figcaption>{{ . }}</figcaption>
-          {{ end }}
-          {{ with $.Params.attributionId }}
-            <p>{{ . }}</p>
-          {{ end }}
-        </figure>
-      {{ end }}
-    {{ end }}
+	{{/* Everything inside here is copied into the modal body. */}}
+	<div data-entry-content>
+		{{ with .Params.image }}
+		{{ $image := $.Resources.GetMatch . }}
+		{{ with $image }}
+			<figure>
+				<img src="{{ .RelPermalink }}" alt="">
+				{{ with $.Params.caption }}
+				<figcaption>{{ . }}</figcaption>
+				{{ end }}
+			{{ with $.Params.logoAttribution }}
+				{{/* Optional catalogue/reference identifier for the image. */}}
+				<p>{{ . }}</p>
+			{{ end }}
+			</figure>
+		{{ end }}
+		{{ end }}
 
-    {{ .Content }}
-  </div>
+		{{/* Hugo converts the Markdown body of index.md to HTML here. */}}
+		{{ .Content }}
+
+		{{ with .Params.iconAttribution }}
+			<p class="icon-credit"{{ with $.Params.iconAttributionId }} id="{{ . }}"{{ end }}>
+				{{ . }}
+			</p>
+		{{ end }}
+	</div>
 </article>
 {{ end }}

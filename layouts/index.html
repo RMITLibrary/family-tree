@@ -3,76 +3,98 @@
 {{ end }}
 
 {{ define "main" }}
-<section class="home-page">
-	<div class="blergh">
+<main>
+	<div class="intro">
 		<h1>RMIT family tree</h1>
 		<p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed enim odio, lacinia quis nibh at, cursus placerat massa. Ut viverra congue nunc, lacinia lobortis tellus molestie in. </p>
-		
+	</div>
+	<section aria-labelledby="transcript-heading">
+		<div class="accordion" id="accordionExample">
+			<div class="accordion-item">
+				<h2 class="accordion-header" id="transcript-heading">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+					Family tree transcript
+				</button>
+				</h2>
+				<div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="transcript-heading">
+				<div class="accordion-body">
+					First item content goes here
+				</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="family-tree" aria-labelledby="tree-heading">
+		<h2 id="tree-heading" class="visually-hidden">Family tree</h1>
 		<!-- START buttons -->
-
+		{{/* Get all institution pages so each one can be rendered as a tree entry. */}}
 		{{ $entries := where site.RegularPages "Section" "institutions" }}
-		{{ range $entries }}
-			<button
+
+		{{ range $page := $entries }}
+		{{/*
+			Each button represents one institution.
+			data-entry-url is the Hugo-generated page to fetch for its modal content.
+			data-entry-hash is the short identifier added to the address bar while open.
+			Bootstrap opens the shared modal; the JavaScript uses data-entry-url to fill it.
+		*/}}
+		<button
 			type="button"
 			class="tree-entry"
 			data-entry-url="{{ .RelPermalink }}"
 			data-entry-hash="#{{ .File.ContentBaseName }}"
-			data-bs-toggle="modal" data-bs-target="#institutionModal" aria-haspopup="dialog">
-			<img src="{{ .Params.icon }}" alt="" width="48" height="48">
+			data-bs-toggle="modal"
+			data-bs-target="#institutionModal"
+			aria-haspopup="dialog">
+			{{ with .Resources.GetMatch .Params.icon }}
+			<img src="{{ .RelPermalink }}" alt="" aria-labelledby="{{ $page.Params.iconAttributionId }}" width="48" height="48">
+			{{ else }}
+			<img src="{{ "images/placeholder-icon.png" | relURL }}" alt="" width="48" height="48">
+			{{ end }}
 			<span>{{ .Title }}</span>
-			<span>{{ .Params.year }}</span>
-			</button>
+			<span>{{ .Params.dateFounded }}</span>
+		</button>
 		{{ end }}
-
 		<!-- END buttons -->
-		
-		<button class="btn-embed" type="button" data-bs-toggle="modal" data-bs-target="#embedModal">Embed this page</button>
-	</div>
-</section>
+	</section>
+	<section class="image-credits" aria-labelledby="credits-heading">
+		<h2 id="credits-heading"  class="visually-hidden">Image credits</h2>
+		<ul class="small">
+
+		<!-- START icon/logo credits -->
+		{{ $entries := where site.RegularPages "Section" "institutions" }}
+		{{ range $page := $entries }}
+		{{ with $page.Params.iconAttribution }}
+			<li id="{{ $page.Params.iconAttributionId }}">{{ . }}</li>
+		{{ end }}
+		{{ end }}
+		<!-- END icon/logo credits -->
+
+		</ul>
+	</section>
+</main>
 
 <!-- START dynamic modal -->
-<div class="modal fade" id="institutionModal" tabindex="-1" aria-labelledby="institutionModalTitle" aria-hidden="true">
+<!-- One reusable modal for all institution entries. JavaScript fills its title, icon and body. -->
+<div class="modal fade" id="institutionModal" tabindex="-1"  aria-labelledby="institutionModalTitle" aria-hidden="true">
 	<div class="modal-dialog modal-lg">
 		<div class="modal-content">
 			<div class="modal-header">
-			<img id="institutionModalIcon" src="" alt="" width="48" height="48">
-			<h2 class="h3" id="institutionModalTitle"></h2>
-			<button type="button" class="btn-close"
-				data-bs-dismiss="modal" aria-label="Close"></button>
-			</div>
-			<div class="modal-body" id="institutionModalBody"></div>
-		</div>
-	</div>
-</div>
-<!-- END dynamic modal -->
+				<!-- The JS hides this if the selected entry has no icon. -->
+				<img id="institutionModalIcon" src="" alt="" width="48" height="48" hidden>
 
-<!-- START test modal -->
-<div class="modal fade" id="embedModal" tabindex="-1" aria-labelledby="embedModalLabel" aria-hidden="true">
-	<!-- START modal-dialog -->
-	<div class="modal-dialog modal-lg">
-		<!-- START modal-content -->
-		<div class="modal-content">
-			<div class="modal-header">
-				<img src="/family-tree/images/icon.png" alt="" width="72" height="72">
-				<h2 class="h3 margin-top-zero margin-bot-zero" id="embedModalLabel">Embed this page</h2>
+				<!-- JavaScript copies the selected entry's title here. -->
+				<h2 class="h3" id="institutionModalTitle"></h2>
+
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
-			<!-- START modal-body -->
-			<div class="modal-body">
-				<figure class=" " aria-labelledby="my-attribution">
-					<img src="https://rmitlibrary.github.io/cdn/learninglab/illustration/university-essentials/online-learning-skills-2@2x.png" alt="" loading="lazy" decoding="async">
-					<figcaption>Thisi s a caption!</figcaption>
-				</figure>
-				<p>Founded in 1982, the Phillip Institute of Technology lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur eu nisl vel erat scelerisque suscipit. Etiam maximus, nibh eget pellentesque viverra, massa orci volutpat purus, vel fringilla lectus ipsum feugiat eros. Duis nec malesuada turpis. Vivamus sed urna leo. Nullam felis ante, imperdiet ac posuere non, gravida id orci.</p>
-				<p>In 1992, the Phillip Institute of Technology merged with the <a href="">Royal Melbourne Institute of Technology</a> to become <a href=""></a>RMIT University</a>.</p>
-			</div>
-			<!-- END modal-body -->
+
+			<!-- JavaScript copies the selected entry's rendered content into this container. -->
+			<div class="modal-body" id="institutionModalBody"></div>
+			<div class="logo-credit" id="institutionLogoCredit"></div>
 		</div>
-		<!-- END modal-content -->
-	</div>
-	<!-- END modal-dialog -->
+  	</div>
 </div>
-<!-- END test modal -->
+<!-- END dynamic modal -->
 {{ end }}
 
 {{ define "title" }}{{ .Site.Title }}{{ end }}
