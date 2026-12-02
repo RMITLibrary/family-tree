@@ -2,7 +2,7 @@ $tree-width: 1276px;
 $tree-height: 2065px;
 
 .family-tree-wrapper {
-  --tree-scale: 0.4;
+  --tree-scale: 0.54;
 
   position: relative;
   width: calc(#{$tree-width} * var(--tree-scale));
@@ -24,9 +24,9 @@ $tree-height: 2065px;
   }
 }
 
-@include media-breakpoint-up(md) {
+/* @include media-breakpoint-up(md) {
   .family-tree-wrapper { --tree-scale: 0.54; }
-}
+} */
 
 @include media-breakpoint-up(lg) {
   .family-tree-wrapper { --tree-scale: 0.72; }
