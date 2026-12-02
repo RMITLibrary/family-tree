@@ -8,7 +8,7 @@
 		<h1>RMIT family tree</h1>
 		<p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed enim odio, lacinia quis nibh at, cursus placerat massa. Ut viverra congue nunc, lacinia lobortis tellus molestie in. </p>
 	</div>
-	<section aria-labelledby="transcript-heading">
+	<section id="transcript" aria-labelledby="transcript-heading">
 		<div class="accordion" id="accordionExample">
 			<div class="accordion-item">
 				<h2 class="accordion-header" id="transcript-heading">
@@ -24,40 +24,45 @@
 			</div>
 		</div>
 	</section>
-	<section class="family-tree" aria-labelledby="tree-heading">
-		<h2 id="tree-heading" class="visually-hidden">Family tree</h1>
-		<!-- START buttons -->
-		{{/* Get all institution pages so each one can be rendered as a tree entry. */}}
-		{{ $entries := where site.RegularPages "Section" "institutions" }}
+	<div class="hscroll">
+		<div class="family-tree-wrapper">
+			<section id="family-tree" class="family-tree" aria-labelledby="tree-heading">
+				<h2 id="tree-heading" class="visually-hidden">Family tree</h1>
+				<!-- START buttons -->
+				{{/* Get all institution pages so each one can be rendered as a tree entry. */}}
+				{{ $entries := where site.RegularPages "Section" "institutions" }}
 
-		{{ range $page := $entries }}
-		{{/*
-			Each button represents one institution.
-			data-entry-url is the Hugo-generated page to fetch for its modal content.
-			data-entry-hash is the short identifier added to the address bar while open.
-			Bootstrap opens the shared modal; the JavaScript uses data-entry-url to fill it.
-		*/}}
-		<button
-			type="button"
-			class="tree-entry"
-			data-entry-id="{{ $page.Params.entryId }}"
-			data-entry-url="{{ .RelPermalink }}"
-			data-entry-hash="#{{ .File.ContentBaseName }}"
-			data-bs-toggle="modal"
-			data-bs-target="#institutionModal"
-			aria-haspopup="dialog">
-			{{ with .Resources.GetMatch .Params.icon }}
-			<img src="{{ .RelPermalink }}" alt="" aria-labelledby="{{ $page.Params.iconAttributionId }}" width="48" height="48">
-			{{ else }}
-			<img src="{{ "images/placeholder-icon.png" | relURL }}" alt="" width="48" height="48">
-			{{ end }}
-			<span>{{ .Title }}</span>
-			<span>{{ .Params.dateFounded }}</span>
-		</button>
-		{{ end }}
-		<!-- END buttons -->
-	</section>
-	<section class="image-credits" aria-labelledby="credits-heading">
+				{{ range $page := $entries }}
+				{{/*
+					Each button represents one institution.
+					data-entry-url is the Hugo-generated page to fetch for its modal content.
+					data-entry-hash is the short identifier added to the address bar while open.
+					Bootstrap opens the shared modal; the JavaScript uses data-entry-url to fill it.
+				*/}}
+				<button
+					type="button"
+					class="tree-entry"
+					data-entry-id="{{ $page.Params.entryId }}"
+					data-entry-url="{{ .RelPermalink }}"
+					data-entry-hash="#{{ .File.ContentBaseName }}"
+					data-bs-toggle="modal"
+					data-bs-target="#institutionModal"
+					aria-haspopup="dialog">
+					{{ with .Resources.GetMatch .Params.icon }}
+					<img src="{{ .RelPermalink }}" alt="" aria-labelledby="{{ $page.Params.iconAttributionId }}" />
+					{{ else }}
+					<img src="{{ "images/placeholder-icon.png" | relURL }}" alt="" />
+					{{ end }}
+					<div class="name">{{ .Title }}</div>
+					<div class="year">{{ .Params.dateFounded }}</div>
+				</button>
+				{{ end }}
+				<!-- END buttons -->
+			</section>
+		</div>
+	</div>
+
+	<section id="image-credits" class="image-credits" aria-labelledby="credits-heading">
 		<h2 id="credits-heading"  class="visually-hidden">Image credits</h2>
 		<ul class="small">
 

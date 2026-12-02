@@ -1,0 +1,48 @@
+
+.intro {
+	max-width: 34rem;
+	margin: 0 auto;
+	text-align: center;
+
+	h1 {
+		margin-top: 0;
+		margin-bottom: 1rem;
+	}
+}
+
+main {
+	display: flex;
+	flex-direction: column;
+}
+
+
+#family-tree {
+	order: 2;
+}
+
+#transcript {
+	order: 3;
+
+	.accordion {
+		margin: 0;
+	}
+}
+
+#image-credits {
+	order: 4;
+
+	ul {
+		list-style-type: none;
+		padding-left: 0;
+	}
+
+	li {
+		padding-left: 0;
+	}
+}
+
+#transcript, #image-credits {
+	width: 100%;
+	max-width: 53rem;
+	margin: 0 auto;
+}

@@ -1,9 +1,16 @@
 
+.modal-lg {
+	max-width: 768px;
+}
+
+
 .modal-content {
 	/* START heading */
 	.modal-header {
-		
 		align-items: start;
+
+		border-bottom: 0;
+		padding-bottom: 0;
 
 		.btn-close {
 			margin-top: 0;
@@ -45,8 +52,8 @@
 	/* END heading */
 
 	figure {
-		margin-top: 1rem;
-		max-width: 600px;
+		margin-top: 0;
+		max-width: 544px;
 	}
 
 	.institution-content {
@@ -57,11 +64,13 @@
 		@include type-small;
 	}
 
+
 	.button-link-group {
 		border-top: 1px solid $interface-grey;
 		padding-top: 2rem;
 		text-align: center;
 
+		//hide back to family tree button in modal - already there
 		.btn-primary {
 			display: none;
 		}
@@ -77,11 +86,5 @@
 			}
 		} 
 	}
-
-}
-
-// Dark mode
-@include color-mode(dark) {
-
 
 }

@@ -1,0 +1,60 @@
+.family-tree {
+
+    button {
+        display: block;
+        border: 0;
+        outline:0;
+        background-color: $body-bg;
+        color: $link-color;
+
+        img {
+            width: 4.5rem;
+            height: auto;
+            margin-bottom: 0.5rem;
+        }
+
+        .name {
+            font-weight: bold;
+        }
+
+        //@include media-breakpoint-up(md) {  
+
+            width: 172px;
+            font-size: 13px;
+            line-height: 21px;
+
+			img {
+				width: 4.5rem;
+			}
+		//} 
+    }
+
+    button:hover {
+        color: $link-hover-color;
+        text-decoration: underline;
+
+        img {
+            opacity: 0.8;
+        }
+    }
+
+
+}
+
+// Dark mode
+@include color-mode(dark) {
+    .family-tree {
+        button {
+            border: 0;
+            outline:0;
+            background-color: $body-bg-dark;
+            color: $link-color-dark;
+        }
+
+        button:hover {
+            color: $link-color-hover-dark;
+
+        }
+    }
+
+}

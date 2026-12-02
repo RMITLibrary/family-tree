@@ -86,14 +86,20 @@ $modal-inner-padding: 1.5rem;
 
 
 
-@import "app-specific/base";
+
 
 //minor adjustments to top bar (add cog icon) and theme-switcher (new drop down syle)
+@import "app-specific/base";
 @import "app-specific/top-nav";
 @import "app-specific/theme-switcher";
 
-@import "app-specific/institution-page";
-@import "app-specific/institution-modal";
+@import "app-specific/home-page";         //layout for home page
+@import "app-specific/family-tree";        //layout for the family tree
+
+
+@import "app-specific/institution-button";   
+@import "app-specific/institution-modal"; //layout for institution modals
+@import "app-specific/institution-page";  //ayout for back-up static institution pages
 
     
 

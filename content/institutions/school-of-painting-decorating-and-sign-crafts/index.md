@@ -1,0 +1,9 @@
+---
+title: "School of Painting, Decorating and Sign Crafts"
+entryId: "school-of-painting-decorating-and-sign-crafts"
+dateFounded: 1965
+image: "image.jpg"
+caption: "‘Student Printing Poster - Student Instruction, Work & Activities – Art’, 1960, S0462/042, PH3.5.120, RMIT University Archives."
+ohrmLink: "https://www.lib.rmit.edu.au/university-archives/finding-aids/ohrm/web/biogs/E000031b.htm"
+---
+The School of Painting, Decorating and Sign Crafts was established in January 1965. The School was renamed the Melbourne College of Decoration in 1976.

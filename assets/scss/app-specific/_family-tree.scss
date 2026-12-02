@@ -1,0 +1,49 @@
+$tree-width: 1276px;
+$tree-height: 2065px;
+
+.family-tree-wrapper {
+  --tree-scale: 0.4;
+
+  position: relative;
+  width: calc(#{$tree-width} * var(--tree-scale));
+  height: calc(#{$tree-height} * var(--tree-scale));
+  margin-inline: auto;
+}
+
+.family-tree {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: $tree-width;
+  height: $tree-height;
+  transform: scale(var(--tree-scale));
+  transform-origin: top left;
+  background: url("/family-tree/images/bg-placeholder.svg") top left / 100% 100% no-repeat;
+
+  button {
+    position: absolute;
+  }
+}
+
+@include media-breakpoint-up(md) {
+  .family-tree-wrapper { --tree-scale: 0.54; }
+}
+
+@include media-breakpoint-up(lg) {
+  .family-tree-wrapper { --tree-scale: 0.72; }
+}
+
+@include media-breakpoint-up(xl) {
+  .family-tree-wrapper { --tree-scale: 0.86; }
+}
+
+@include media-breakpoint-up(xxl) {
+  .family-tree-wrapper { --tree-scale: 1; }
+}
+
+// Dark mode
+@include color-mode(dark) {
+    .family-tree {
+       
+    }
+
+}
