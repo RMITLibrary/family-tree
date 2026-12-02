@@ -4,7 +4,7 @@
         display: block;
         border: 0;
         outline:0;
-        background-color: $body-bg;
+        background-color: transparent;
         color: $link-color;
 
         img {
@@ -15,6 +15,10 @@
 
         .name {
             font-weight: bold;
+        }
+
+        .name, .year {
+            background-color: $body-bg;
         }
 
         //@include media-breakpoint-up(md) {  
@@ -49,6 +53,10 @@
             outline:0;
             background-color: $body-bg-dark;
             color: $link-color-dark;
+
+            .name, .year {
+                background-color: $body-bg-dark;
+            }
         }
 
         button:hover {

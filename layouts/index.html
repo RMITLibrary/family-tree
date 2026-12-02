@@ -5,7 +5,7 @@
 {{ define "main" }}
 <main>
 	<div class="intro">
-		<h1>RMIT family tree</h1>
+		<h1>Our institutional lineage</h1>
 		<p class="lead">Lorem dolor sit amet, consectetur adipiscing elit. Sed enim odio, lacinia quis nibh at, cursus placerat massa. Ut viverra congue nunc, lacinia lobortis tellus molestie in. </p>
 	</div>
 	<section id="transcript" aria-labelledby="transcript-heading">
@@ -13,7 +13,7 @@
 			<div class="accordion-item">
 				<h2 class="accordion-header" id="transcript-heading">
 				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
-					Family tree transcript
+					Lineage transcript
 				</button>
 				</h2>
 				<div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="transcript-heading">
@@ -29,6 +29,13 @@
 			<section id="family-tree" class="family-tree" aria-labelledby="tree-heading">
 				<h2 id="tree-heading" class="visually-hidden">Family tree</h1>
 				<!-- START buttons -->
+				<button type="button" class="tree-entry" id="rmit-university-1992" data-entry-id="rmit-university" data-entry-url="/family-tree/institutions/rmit-university/" data-entry-hash="#rmit-university" data-bs-toggle="modal" data-bs-target="#institutionModal" aria-haspopup="dialog">
+					
+					<img src="/family-tree/images/placeholder-icon.png" alt="">
+					
+					<div class="name">RMIT University</div>
+					<div class="year">1992</div>
+				</button>
 				{{/* Get all institution pages so each one can be rendered as a tree entry. */}}
 				{{ $entries := where site.RegularPages "Section" "institutions" }}
 
@@ -42,6 +49,7 @@
 				<button
 					type="button"
 					class="tree-entry"
+					id="{{ $page.Params.entryId }}"
 					data-entry-id="{{ $page.Params.entryId }}"
 					data-entry-url="{{ .RelPermalink }}"
 					data-entry-hash="#{{ .File.ContentBaseName }}"

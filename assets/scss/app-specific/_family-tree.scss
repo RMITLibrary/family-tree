@@ -1,6 +1,26 @@
 $tree-width: 1276px;
 $tree-height: 2065px;
 
+$x1: 0px;
+$x2: 184px;
+$x3: 368px;
+$x4: 552px;
+$x5: 736px;
+$x6: 920px;
+$x7: 1104px;
+
+$y1: 0px;
+$y2: 223px;
+$y3: 468px;
+$y4: 713px;
+$y5: 958px;
+$y6: 1203px;
+$y7: 1448px;
+$y8: 1693px;
+$y9: 1938px;
+
+
+
 .family-tree-wrapper {
   --tree-scale: 0.54;
 
@@ -17,7 +37,7 @@ $tree-height: 2065px;
   height: $tree-height;
   transform: scale(var(--tree-scale));
   transform-origin: top left;
-  background: url("/family-tree/images/bg-placeholder.svg") top left / 100% 100% no-repeat;
+  background: url("/family-tree/images/bg-tree.svg") top left / 100% 100% no-repeat;
 
   button {
     position: absolute;
@@ -38,6 +58,133 @@ $tree-height: 2065px;
 
 @include media-breakpoint-up(xxl) {
   .family-tree-wrapper { --tree-scale: 1; }
+}
+
+.family-tree {
+
+    #rmit-university {
+    top: $y1;
+    left: $x4;
+    }
+
+    //Repeat button that goes to smae modal.
+    #rmit-university-1992 {
+    top: $y2;
+    left: $x4;
+    }
+
+    #melbourne-institute-of-textiles {
+    top: $y2;
+    left: $x7;
+    }
+
+    #phillip-institute-of-technology {
+    top: $y3;
+    left: $x5;
+    }
+
+    #melbourne-college-of-decoration {
+    top: $y3;
+    left: $x2;
+    }
+
+    #state-college-of-victoria-coburg {
+    top: $y4;
+    left: $x6;
+
+    }
+
+    #melbourne-college-of-printing-and-graphic-arts {
+    top: $y3;
+    left: $x1;
+    }
+
+    #melbourne-college-of-textiles {
+    top: $y4;
+    left: $x7;
+    }
+
+    #preston-institute-of-technology {
+    top: $y4;
+    left: $x5;
+    }
+
+    #preston-technical-college {
+    top: $y5;
+    left: $x5;
+    }
+
+    #school-of-painting-decorating-and-sign-crafts {
+    top: $y4;
+    left: $x2;
+    }
+
+    #royal-melbourne-institute-of-technology {
+    top: $y4;
+    left: $x4;
+    }
+
+    #coburg-teachers-college {
+    top: $y5;
+    left: $x6;
+    }
+
+    #royal-melbourne-technical-college {
+    top: $y5;
+    left: $x4;
+    }
+
+    #melbourne-printing-trades-school {
+    top: $y6;
+    left: $x3;
+    }
+
+    #melbourne-school-of-printing-and-graphic-arts {
+    top: $y6;
+    left: $x1;
+    }
+
+    #preston-technical-school {
+    top: $y7;
+    left: $x5;
+    }
+
+    #melbourne-technical-college {
+    top: $y7;
+    left: $x4;
+    }
+
+    #working-mens-college-junior-school {
+    top: $y7;
+    left: $x7;
+    background-color: aquamarine;
+    }
+
+    #emily-mcpherson-college-of-domestic-economy {
+    top: $y7;
+    left: $x2;
+    }
+
+    #working-mens-college-preparatory-school {
+    top: $y8;
+    left: $x5;
+    }
+
+    #west-melbourne-technical-school {
+    top: $y8;
+    left: $x3;
+    }
+
+    #college-of-domestic-economy {
+    top: $y8;
+    left: $x2;
+    }
+
+    #working-mens-college {
+    top: $y9;
+    left: $x4;
+    }
+
 }
 
 // Dark mode
