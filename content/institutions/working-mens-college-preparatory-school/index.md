@@ -2,7 +2,7 @@
 title: "Working Men's College Preparatory School"
 entryId: "working-mens-college-preparatory-school"
 dateFounded: 1919
-image: "image.jpg"
+image: "PH3.5.002-01-Junior-School-Drawing-Class---Student-Instruction,-Work-&-Activities---Art.jpg"
 caption: "‘Junior School Drawing Class - Student Instruction, Work & Activities – Art’, 1920, S0462/020, PH3.5.002:01, RMIT University Archives."
 ohrmLink: "https://www.lib.rmit.edu.au/university-archives/finding-aids/ohrm/web/biogs/E000026b.htm"
 ---

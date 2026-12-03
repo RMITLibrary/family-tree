@@ -156,6 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
     bodyElement.textContent = "";
     iconElement.hidden = true;
     iconElement.removeAttribute("src");
+	iconElement.classList.remove("border");
 
     try {
       const response = await fetch(url);
@@ -185,6 +186,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (sourceIcon?.getAttribute("src")) {
         // Use the fetched page URL to turn a relative image URL into an absolute one.
         iconElement.src = new URL(sourceIcon.getAttribute("src"), response.url).href;
+
+		// Copy the border class from the fetched page's icon.
+		iconElement.classList.toggle("border",
+		sourceIcon.classList.contains("border"));
+
         iconElement.hidden = false;
       }
 

@@ -26,6 +26,7 @@
 		img {
 			width: 3rem;
 			height: auto;
+			border-radius: 50%;
 		}
 
 		h2 {
@@ -34,11 +35,11 @@
 
 		//Do I need these???
 		img.border {
-			border-bottom: 1px solid $interface-grey;
+			border: 1px solid $interface-grey;
 		}
 
-		img.circle {
-			border-radius: 50%;
+		img.no-circle {
+			border-radius: 0;
 		}
 
 		@include media-breakpoint-up(md) {  
@@ -51,9 +52,15 @@
 	}
 	/* END heading */
 
+
 	figure {
 		margin-top: 0;
 		max-width: 544px;
+	}
+
+	figure.portrait {
+		margin-top: 0;
+		max-width: 100%;
 	}
 
 	.institution-content {

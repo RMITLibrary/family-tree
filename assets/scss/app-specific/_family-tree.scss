@@ -1,6 +1,7 @@
 $tree-width: 1276px;
 $tree-height: 2065px;
 
+//coordinates to absolutely position entries
 $x1: 0px;
 $x2: 184px;
 $x3: 368px;
@@ -20,34 +21,41 @@ $y8: 1693px;
 $y9: 1938px;
 
 
-
+//apply a scale for mobile, content is in a horizontal scroll panel
 .family-tree-wrapper {
-  --tree-scale: 0.54;
+	--tree-scale: 0.54;
 
-  position: relative;
-  width: calc(#{$tree-width} * var(--tree-scale));
-  height: calc(#{$tree-height} * var(--tree-scale));
-  margin-inline: auto;
+	position: relative;
+	width: calc(#{$tree-width} * var(--tree-scale));
+	height: calc(#{$tree-height} * var(--tree-scale));
+	margin-inline: auto;
 }
 
 .family-tree {
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: $tree-width;
-  height: $tree-height;
-  transform: scale(var(--tree-scale));
-  transform-origin: top left;
-  background: url("/family-tree/images/bg-tree.svg") top left / 100% 100% no-repeat;
+	position: absolute;
+	inset: 0 auto auto 0;
+	width: $tree-width;
+	height: $tree-height;
+	transform: scale(var(--tree-scale));
+	transform-origin: top left;
+	background: url("/family-tree/images/bg-tree.svg") top left / 100% 100% no-repeat;
 
-  button {
-    position: absolute;
-  }
+	button {
+		position: absolute;
+	}
+
+	.merge-year {
+		position: absolute;
+		font-size: 13px;
+		line-height: 21px;
+	}
 }
 
 /* @include media-breakpoint-up(md) {
   .family-tree-wrapper { --tree-scale: 0.54; }
 } */
 
+//gradually increase scale as screen width increses
 @include media-breakpoint-up(lg) {
   .family-tree-wrapper { --tree-scale: 0.72; }
 }
@@ -60,6 +68,7 @@ $y9: 1938px;
   .family-tree-wrapper { --tree-scale: 1; }
 }
 
+//absolute positioning of each institution
 .family-tree {
 
     #rmit-university {
@@ -184,6 +193,21 @@ $y9: 1938px;
     top: $y9;
     left: $x4;
     }
+
+	#merge-1995 {
+		top: 196px;
+    	left: 90px;
+	}
+
+	#merge-1993 {
+		top: 196px;
+    	left: 276px;
+	}
+
+	#merge-1979 {
+		top: 562px;
+    	left: 460px;
+	}
 
 }
 

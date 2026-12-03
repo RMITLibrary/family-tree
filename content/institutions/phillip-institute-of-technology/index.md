@@ -2,7 +2,7 @@
 title: "Phillip Institute of Technology"
 entryId: "phillip-institute-of-technology"
 dateFounded: 1982
-image: "image.jpg"
+image: "MISC-01290--Phillip-Institute-of-Technology---Early-picture-of-Ross-Building-(B-W).jpg"
 caption: "‘Phillip Institute of Technology - Early picture of Ross Building (B/W)’, S0653/008, MISC-01290, RMIT University Archives."
 ohrmLink: "https://www.lib.rmit.edu.au/university-archives/finding-aids/ohrm/web/biogs/E000038b.htm"
 ---

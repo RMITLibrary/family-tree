@@ -7,6 +7,10 @@
         background-color: transparent;
         color: $link-color;
 
+		width: 172px;
+		font-size: 13px;
+		line-height: 21px;
+
         img {
             width: 4.5rem;
             height: auto;
@@ -20,17 +24,16 @@
         .name, .year {
             background-color: $body-bg;
         }
+            
+		img {
+			width: 4.5rem;
+			border-radius: 50%;
+		}
 
-        //@include media-breakpoint-up(md) {  
+		img.border {
+			border: 0.5px solid $interface-grey;
+		}
 
-            width: 172px;
-            font-size: 13px;
-            line-height: 21px;
-
-			img {
-				width: 4.5rem;
-			}
-		//} 
     }
 
     button:hover {

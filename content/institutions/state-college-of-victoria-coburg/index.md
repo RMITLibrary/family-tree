@@ -2,7 +2,10 @@
 title: "State College of Victoria (Coburg)"
 entryId: "state-college-of-victoria-coburg"
 dateFounded: 1973
-image: "image.jpg"
+image: "State-College-of-Victoria-at-Coburg---S0543-001.jpg"
+imageFormat: "portrait"
+icon: "logo.jpg"
+iconBorder: true
 caption: "‘State College of Victoria at Coburg (SCVC) 1974 - 1982: G-N - Graduation 1978 - Newsletter SCVC 1974 – 1979’, S0157/003, SER-06202, RMIT University Archives."
 ohrmLink: "https://www.lib.rmit.edu.au/university-archives/finding-aids/ohrm/web/biogs/E000041b.htm"
 ---

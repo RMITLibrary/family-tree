@@ -2,7 +2,7 @@
 title: "West Melbourne Technical School"
 entryId: "west-melbourne-technical-school"
 dateFounded: 1912
-image: "image.jpg"
+image: "PH1.5.002-01-Group-Portrait-Melbourne-Technical-College-Junior-School---Portraits---Students.jpg"
 caption: "‘Group Portrait, Melbourne Technical College Junior School - Portraits – Students’, 1926, S0462/045, PH1.5.002:01, RMIT University Archives."
 ohrmLink: "https://www.lib.rmit.edu.au/university-archives/finding-aids/ohrm/web/biogs/E000025b.htm"
 ---

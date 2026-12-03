@@ -2,7 +2,7 @@
 title: "Melbourne Printing Trades School"
 entryId: "melbourne-printing-trades-school"
 dateFounded: 1950
-image: "image.jpg"
+image: "PH3.11.02-01-Student-Printing-Small-Letterpress-(Ed.-Week)-Student-Instruction,-Work-&-Activities-Printing.jpg"
 caption: "‘Student Printing - Small Letterpress (Ed. Week) - Student Instruction, Work & Activities – Printing’, 1952, S0462/024 1952, PH3.11.02:01, RMIT University Archives."
 ohrmLink: "https://www.lib.rmit.edu.au/university-archives/finding-aids/ohrm/web/biogs/E000028b.htm"
 ---

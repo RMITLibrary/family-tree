@@ -3,9 +3,13 @@
 	{{/* The JS finds this marker and copies the heading into the modal title. */}}
 
 	<div class="heading">
+	{{ $iconClass := "" }}
+	{{ if .Params.iconBorder }}
+		{{ $iconClass = " border" }}
+	{{ end }}
 	{{ with .Params.icon }}
 		{{ with $.Resources.GetMatch . }}
-			<img data-entry-icon src="{{ .RelPermalink }}" alt="">
+			<img data-entry-icon src="{{ .RelPermalink }}" class="{{ $iconClass }}" alt="">
 		{{ else }}
 			<img data-entry-icon src="{{ "images/placeholder-icon.png" | relURL }}" alt="">
 		{{ end }}
@@ -21,15 +25,17 @@
 		{{ with .Params.image }}
 		{{ $image := $.Resources.GetMatch . }}
 		{{ with $image }}
-			<figure class="centre">
-				<img src="{{ .RelPermalink }}" alt="">
-				{{ with $.Params.caption }}
-				<figcaption>{{ . }}</figcaption>
-				{{ end }}
-			{{ with $.Params.logoAttribution }}
-				{{/* Optional catalogue/reference identifier for the image. */}}
-				<p>{{ . }}</p>
+			{{ $figureClass := "centre" }}
+			{{ if eq $.Params.imageFormat "portrait" }}
+				{{ $figureClass = "portrait" }}
 			{{ end }}
+			<figure class="{{ $figureClass }}">
+				<div class="image-caption-wrapper">
+					<img src="{{ .RelPermalink }}" alt="">
+					{{ with $.Params.caption }}
+					<figcaption>{{ . }}</figcaption>
+					{{ end }}
+				</div>
 			</figure>
 		{{ end }}
 		{{ end }}

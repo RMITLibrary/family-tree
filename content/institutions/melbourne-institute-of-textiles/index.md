@@ -2,7 +2,7 @@
 title: "Melbourne Institute of Textiles"
 entryId: "melbourne-institute-of-textiles"
 dateFounded: 1995
-image: "image.jpg"
+image: "99-47-0008-Melbourne-Institute-of-Textiles.jpg"
 caption: "‘Melbourne Institute of Textiles photographs: Weaving machine and student (B/W)’, JC Commercial Photography, 1999/047/001, 99-47-00008, RMIT University Archives."
 ohrmLink: "https://www.lib.rmit.edu.au/university-archives/finding-aids/ohrm/web/biogs/E000043b.htm"
 ---

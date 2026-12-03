@@ -2,7 +2,7 @@
 title: "Melbourne College of Printing and Graphic Arts"
 entryId: "melbourne-college-of-printing-and-graphic-arts"
 dateFounded: 1971
-image: "image.jpg"
+image: "PH62069--OWENS-Malcolm-Printing---Staff-Research-Work-and-Activities---Administrative-and-Support.jpg"
 caption: "‘OWENS, Malcolm Printing - Staff Research Work and Activities - Administrative and Support’, 1978, S0462/043, PH6.2.069, RMIT University Archives."
 ohrmLink: "https://www.lib.rmit.edu.au/university-archives/finding-aids/ohrm/web/biogs/E000030b.htm"
 ---

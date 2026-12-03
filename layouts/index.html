@@ -27,11 +27,18 @@
 	<div class="hscroll">
 		<div class="family-tree-wrapper">
 			<section id="family-tree" class="family-tree" aria-labelledby="tree-heading">
-				<h2 id="tree-heading" class="visually-hidden">Family tree</h1>
+				<h2 id="tree-heading" class="visually-hidden">Family tree</h2>
+
+				<!-- START merge years - hide from screenreaders-->
+				<div class="merge-year" id="merge-1995" aria-hidden="true">1995</div>
+				<div class="merge-year" id="merge-1993" aria-hidden="true">1993</div>
+				<div class="merge-year" id="merge-1979" aria-hidden="true">1979</div>
+				<!-- END merge years -->
+
 				<!-- START buttons -->
 				<button type="button" class="tree-entry" id="rmit-university-1992" data-entry-id="rmit-university" data-entry-url="/family-tree/institutions/rmit-university/" data-entry-hash="#rmit-university" data-bs-toggle="modal" data-bs-target="#institutionModal" aria-haspopup="dialog">
 					
-					<img src="/family-tree/images/placeholder-icon.png" alt="">
+					<img src="/family-tree/institutions/rmit-university/old-logo.png"  class="border" alt="">
 					
 					<div class="name">RMIT University</div>
 					<div class="year">1992</div>
@@ -46,6 +53,10 @@
 					data-entry-hash is the short identifier added to the address bar while open.
 					Bootstrap opens the shared modal; the JavaScript uses data-entry-url to fill it.
 				*/}}
+				{{ $iconClass := "" }}
+				{{ if $page.Params.iconBorder }}
+					{{ $iconClass = " border" }}
+				{{ end }}
 				<button
 					type="button"
 					class="tree-entry"
@@ -57,7 +68,7 @@
 					data-bs-target="#institutionModal"
 					aria-haspopup="dialog">
 					{{ with .Resources.GetMatch .Params.icon }}
-					<img src="{{ .RelPermalink }}" alt="" aria-labelledby="{{ $page.Params.iconAttributionId }}" />
+					<img src="{{ .RelPermalink }}" alt="" aria-labelledby="{{ $page.Params.iconAttributionId }}" class="{{ $iconClass }}" />
 					{{ else }}
 					<img src="{{ "images/placeholder-icon.png" | relURL }}" alt="" />
 					{{ end }}
@@ -71,7 +82,7 @@
 	</div>
 
 	<section id="image-credits" class="image-credits" aria-labelledby="credits-heading">
-		<h2 id="credits-heading"  class="visually-hidden">Image credits</h2>
+		<h2 id="credits-heading" class="visually-hidden">Image credits</h2>
 		<ul class="small">
 
 		<!-- START icon/logo credits -->
@@ -98,7 +109,7 @@
 				<img id="institutionModalIcon" src="" alt="" hidden>
 
 				<!-- JavaScript copies the selected entry's title here. -->
-				<h2 class="h3" id="institutionModalTitle"></h2>
+				<h2 class="h3" id="institutionModalTitle">Institution title</h2>
 				</div>
 
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

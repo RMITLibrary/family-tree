@@ -2,7 +2,8 @@
 title: "Melbourne School of Printing and Graphic Arts"
 entryId: "melbourne-school-of-printing-and-graphic-arts"
 dateFounded: 1950
-image: "image.jpg"
+image: "PH3.11.07-01-Student-using-Linotype-Composer-Student-Instruction,-Work-&-Activities-Printing.jpg"
+imageFormat: "portrait"
 caption: "‘Student using Linotype Composer - Student Instruction, Work & Activities – Printing’, 1950, S0462/024, PH3.11.07:01, RMIT University Archives."
 ohrmLink: "https://www.lib.rmit.edu.au/university-archives/finding-aids/ohrm/web/biogs/E000030b.htm"
 ---
