@@ -31,7 +31,7 @@
 			{{ end }}
 			<figure class="{{ $figureClass }}">
 				<div class="image-caption-wrapper">
-					<img src="{{ .RelPermalink }}" alt="">
+					<img src="{{ .RelPermalink }}" alt="{{$.Params.alt}}">
 					{{ with $.Params.caption }}
 					<figcaption>{{ . }}</figcaption>
 					{{ end }}

@@ -3,6 +3,7 @@ title: "Emily McPherson College of Domestic Economy"
 entryId: "emily-mcpherson-college-of-domestic-economy"
 dateFounded: 1927
 image: "EMC-024-Entrance-to-Emily-McPherson-College-c.-1927.jpg"
+alt: "Women stand outside the columned building on Russell Street."
 caption: "‘Entrance to Emily McPherson College’, c. 1927, S0047/001, EMC-024, RMIT University Archives."
 icon: "logo.png"
 ohrmLink: "https://www.lib.rmit.edu.au/university-archives/finding-aids/ohrm/web/biogs/E000035b.htm"

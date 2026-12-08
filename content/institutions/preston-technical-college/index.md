@@ -4,6 +4,7 @@ entryId: "preston-technical-college"
 dateFounded: 1965
 image: "Preston-Technical-College-1964---Archives-Reading-Room.jpg"
 imageFormat: "portrait"
+alt: "Illustrated booklet cover"
 caption: "‘Preston Technical College’, 1964, INV/2026/0002018, RMIT University Archives – Reading Room Collection."
 icon: "logo.png"
 ohrmLink: "https://www.lib.rmit.edu.au/university-archives/finding-aids/ohrm/web/biogs/E000037b.htm"
