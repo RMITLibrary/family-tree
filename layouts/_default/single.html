@@ -16,7 +16,10 @@
 	{{ else }}
 		<img data-entry-icon src="{{ "images/placeholder-icon.png" | relURL }}" alt="">
 	{{ end }}
-	<h1 data-entry-title>{{ .Title }}</h1>
+	<div>
+		<h1 data-entry-title>{{ .Title }}</h1>
+		<p data-entry-date class="h5 date">{{ .Params.dateFounded  }}</p>
+	</div>
 	</div>
 	
 
@@ -30,12 +33,16 @@
 				{{ $figureClass = "portrait" }}
 			{{ end }}
 			<figure class="{{ $figureClass }}">
+				{{ if eq $figureClass "portrait" }}
 				<div class="image-caption-wrapper">
+				{{ end }}
 					<img src="{{ .RelPermalink }}" alt="{{$.Params.alt}}">
 					{{ with $.Params.caption }}
 					<figcaption>{{ . }}</figcaption>
 					{{ end }}
+				{{ if eq $figureClass "portrait" }}
 				</div>
+				{{ end }}
 			</figure>
 		{{ end }}
 		{{ end }}

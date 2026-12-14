@@ -1,7 +1,7 @@
 ---
 title: "Royal Melbourne Technical College"
 entryId: "royal-melbourne-technical-college"
-dateFounded: 1954
+dateFounded: 1954 – 1960
 image: "Jargon-1957-Vol-22-1.jpg"
 imageFormat: "portrait"
 alt: "Front cover of Jargon magazine featuring bold graphic lettering."

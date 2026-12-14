@@ -38,17 +38,17 @@ $y9: 1938px;
 	height: $tree-height;
 	transform: scale(var(--tree-scale));
 	transform-origin: top left;
-	background: url("/family-tree/images/bg-tree.svg") top left / 100% 100% no-repeat;
+	background: url("/family-tree/images/bg-tree2.svg") top left / 100% 100% no-repeat;
 
 	button {
 		position: absolute;
 	}
 
-	.merge-year {
+	/* .merge-year {
 		position: absolute;
 		font-size: 13px;
 		line-height: 21px;
-	}
+	} */
 }
 
 /* @include media-breakpoint-up(md) {
@@ -72,7 +72,7 @@ $y9: 1938px;
 .family-tree {
 
     #rmit-university {
-    top: $y1;
+    top: 24px;
     left: $x4;
     }
 
@@ -99,7 +99,7 @@ $y9: 1938px;
 
     #state-college-of-victoria-coburg {
     top: $y4;
-    left: $x6;
+    left: $x5;
 
     }
 
@@ -115,12 +115,12 @@ $y9: 1938px;
 
     #preston-institute-of-technology {
     top: $y4;
-    left: $x5;
+    left: $x6;
     }
 
     #preston-technical-college {
     top: $y5;
-    left: $x5;
+    left: $x6;
     }
 
     #school-of-painting-decorating-and-sign-crafts {
@@ -135,7 +135,7 @@ $y9: 1938px;
 
     #coburg-teachers-college {
     top: $y5;
-    left: $x6;
+    left: $x5;
     }
 
     #royal-melbourne-technical-college {
@@ -155,7 +155,7 @@ $y9: 1938px;
 
     #preston-technical-school {
     top: $y7;
-    left: $x5;
+    left: $x6;
     }
 
     #melbourne-technical-college {
@@ -165,8 +165,7 @@ $y9: 1938px;
 
     #working-mens-college-junior-school {
     top: $y7;
-    left: $x7;
-    background-color: aquamarine;
+    left: $x5;
     }
 
     #emily-mcpherson-college-of-domestic-economy {
@@ -193,22 +192,6 @@ $y9: 1938px;
     top: $y9;
     left: $x4;
     }
-
-	#merge-1995 {
-		top: 196px;
-    	left: 90px;
-	}
-
-	#merge-1993 {
-		top: 196px;
-    	left: 276px;
-	}
-
-	#merge-1979 {
-		top: 562px;
-    	left: 460px;
-	}
-
 }
 
 // Dark mode

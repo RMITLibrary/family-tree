@@ -33,7 +33,14 @@
 			margin: 0;
 		}
 
-		//Do I need these???
+		.date {
+			margin-top: 0.5rem;
+			margin-bottom: 0;
+
+			font-size: 15px;
+			color: $headings-color;
+		}
+
 		img.border {
 			border: 1px solid $interface-grey;
 		}
@@ -94,4 +101,13 @@
 		} 
 	}
 
+}
+
+
+@include color-mode(dark) {
+	.modal-title-icon {
+		.date {
+			color: $headings-color-dark;
+		}
+	}
 }

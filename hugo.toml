@@ -2,6 +2,9 @@ baseURL = "https://rmitlibrary.github.io/family-tree/"
 locale = "en-AU"
 title = "RMIT Family Tree"
 
+[params]
+  siteBasePath = "/family-tree/"
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]

@@ -134,6 +134,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const modalElement = document.getElementById("institutionModal");
   const titleElement = document.getElementById("institutionModalTitle");
+  const dateElement = document.getElementById("institutionModalDate");
   const iconElement = document.getElementById("institutionModalIcon");
   const bodyElement = document.getElementById("institutionModalBody");
 
@@ -153,6 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const thisRequest = ++requestNumber;
 
     titleElement.textContent = "Loading…";
+	dateElement.textContent = "";
     bodyElement.textContent = "";
     iconElement.hidden = true;
     iconElement.removeAttribute("src");
@@ -170,6 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
       const sourceTitle = pageDocument.querySelector("[data-entry-title]");
+	  const sourceDate = pageDocument.querySelector("[data-entry-date]");
       const sourceContent = pageDocument.querySelector("[data-entry-content]");
       const sourceIcon = pageDocument.querySelector("[data-entry-icon]");
 
@@ -181,6 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (thisRequest !== requestNumber) return;
 
       titleElement.textContent = sourceTitle.textContent.trim();
+	  dateElement.textContent = sourceDate.textContent.trim();
       bodyElement.innerHTML = sourceContent.innerHTML;
 
       if (sourceIcon?.getAttribute("src")) {
