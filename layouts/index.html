@@ -59,13 +59,6 @@
 				<h2 id="tree-heading" class="visually-hidden">Family tree</h2>
 
 				<!-- START buttons -->
-				<button type="button" class="tree-entry" id="rmit-university-1992" data-entry-id="rmit-university" data-entry-url="/family-tree/institutions/rmit-university/" data-entry-hash="#rmit-university" data-bs-toggle="modal" data-bs-target="#institutionModal" aria-haspopup="dialog">
-					
-					<img src="/family-tree/institutions/rmit-university/old-logo.png"  class="border" alt="">
-					
-					<div class="name">RMIT University</div>
-					<div class="year">1992 – present</div>
-				</button>
 				{{/* Get all institution pages so each one can be rendered as a tree entry. */}}
 				{{ $entries := where site.RegularPages "Section" "institutions" }}
 
