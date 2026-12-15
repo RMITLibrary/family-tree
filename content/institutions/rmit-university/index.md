@@ -2,7 +2,6 @@
 title: "RMIT University"
 entryId: "rmit-university"
 dateFounded: 1992 – present
-showDate: hidden
 image: "swanson-street.jpg"
 imageFormat: "portrait"
 alt: "Colour photograph of a multi-storey RMIT building beside a busy Swanston street with cars and a tram."
